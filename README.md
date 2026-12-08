@@ -1,44 +1,24 @@
-# DS 3001 Semester Project
+# Does first-serve direction help predict who wins the point?
 
-Fork this repository once for your team and use the fork as the single record of your semester project.
+DS 3001 Foundations of Machine Learning, Fall 2026
 
-## Project information
+Team 12 — Sam Edwards, Kamal Sangameswaran, and Jiaxian Wang
 
-- **Project title:** [Replace with your project title]
-- **Team members:** [Replace with names]
-- **Repository URL:** [Replace with the URL of your team's fork]
+[Team repository](https://github.com/samzuzcala-netizen/ds3001-team12-tennis)
 
-## Repository structure
+We compared forecasts for the same points before and after adding first-serve direction to a model of the score, service side and players. On 86,116 held-out points from 2023–2024, direction reduced the Brier score from 0.19396 to 0.19300. At a 50% cutoff it changed the predicted winner on 63 points.
 
-```text
-.
-├── README.md
-├── notebook.ipynb
-├── final_report.docx
-└── data/
-    └── README.md
-```
+## Project files
 
-- `notebook.ipynb` is the primary notebook. It runs from beginning to end
-  and reproduce the results reported in `final_report.docx`.
-- `final_report.docx` is the required report template. Complete it without
-  changing the filename.
-- `data/` contains the data needed to reproduce the analysis or instructions
-  for obtaining data that cannot be included in the repository.
+- [Final report](final_report.docx) uses the course Word template.
+- [Analysis notebook](notebook.ipynb) covers data cleaning, exploration, model tuning, held-out evaluation and the paired match bootstrap. Its saved outputs include the report figures and scores.
+- [Data access and attribution](data/README.md) identifies the source files, snapshot and license.
 
-## Getting started
+## Reproduce the results
 
-1. Fork this repository and clone your team's fork.
-2. Replace the project-information placeholders above and in `notebook.ipynb`.
-3. Add your data or complete access instructions in `data/README.md`.
-4. Develop the complete analysis in `notebook.ipynb` using regular,
-   descriptive Git commits.
-5. Complete `final_report.docx` from the included template and keep it in the
-   repository.
+1. Clone or download this repository and open its root directory.
+2. In a Python 3.13 environment, run `python -m pip install -r requirements.txt`. Open `notebook.ipynb` in Jupyter or VS Code and select that environment as the kernel.
+3. Restart the kernel and run all cells in order. The first run retrieves approximately 94 MB from the pinned public source. The notebook also accepts the same three CSVs placed manually in `data/raw/` and checks their SHA-256 hashes.
+4. The results and interval appear in the notebook. It also writes the two report figures to `figures/`. Model fitting and the bootstrap use fixed random seeds.
 
-## Before submission
-
-- Restart the notebook kernel and run every cell from beginning to end.
-- Confirm that the report links to the repository, `notebook.ipynb`, and the
-  data or stable data-access instructions.
-- Confirm that all required project files are committed and pushed.
+The constant benchmark and both fitted models use the 2015–2021 training period. Only 2022 sets the shared penalty strength. Whole matches from 2023–2024 supply the final evaluation. The analysis concerns observed legal first serves in volunteer-charted men's singles hard-court matches.
