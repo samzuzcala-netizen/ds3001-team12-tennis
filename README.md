@@ -18,7 +18,7 @@ We compared forecasts for the same points before and after adding first-serve di
 
 1. Clone or download this repository and open its root directory.
 2. In a Python 3.13 environment, run `python -m pip install -r requirements.txt`. Open `notebook.ipynb` in Jupyter or VS Code and select that environment as the kernel.
-3. Restart the kernel and run all cells in order. The first run retrieves approximately 94 MB from the pinned public source. The notebook also accepts the same three CSVs placed manually in `data/raw/` and checks their SHA-256 hashes.
+3. Restart the kernel and run all cells in order. The notebook reads each CSV with pandas. It looks in `data/raw/`, `data/`, and the current directory, in that order. For any file missing locally, it reads the pinned GitHub URL. Reading all three files online transfers about 94 MB per run.
 4. The results and interval appear in the notebook. It also writes the two report figures to `figures/`. Model fitting and the bootstrap use fixed random seeds.
 
 The constant benchmark and both fitted models use the 2015–2021 training period. Only 2022 sets the shared penalty strength. Whole matches from 2023–2024 supply the final evaluation. The analysis concerns observed legal first serves in volunteer-charted men's singles hard-court matches.

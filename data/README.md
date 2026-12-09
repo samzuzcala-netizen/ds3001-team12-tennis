@@ -4,7 +4,7 @@ Jeff Sackmann and the volunteer contributors to the [Tennis Abstract Match Chart
 
 ## Input files
 
-The [notebook](../notebook.ipynb) downloads these files to `data/raw/` on first run. To prepare an offline run, download them in advance under the filenames shown. The notebook verifies the SHA-256 of every file before reading it.
+For an offline run, download the three CSVs below into `data/raw/`. The [notebook](../notebook.ipynb) also accepts files in `data/` or the current directory, including CSVs uploaded to a Colab session. If a file is missing locally, pandas reads its pinned URL directly. The SHA-256 values below identify the original files.
 
 | File | Contents | SHA-256 |
 | --- | --- | --- |
